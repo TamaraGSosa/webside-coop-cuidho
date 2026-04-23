@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-commissioner: 'Commissioner', sans-serif;
+  --color-primary: #BC2C1A;
+  --color-secondary: #FFD23F;
+  --color-cianGreen:#02C3BD;
+   --breakpoint-3xl: 1920px;
+  --breakpoint-4xl: 2560px;
+  --color-button: #1A535C;
+}
+
+@variant dark (&:where(.dark, .dark *));

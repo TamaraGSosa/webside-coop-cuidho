@@ -1,0 +1,119 @@
+---
+import Hero from "../components/Hero.astro";
+
+import Layout from "../layouts/Layout.astro";
+import decoLogo from "../assets/logo_cuidho.png";
+import imagesHome from "../content/imagesHome/images.json";
+import { getCollection } from "astro:content";
+const services = await getCollection("servicesInfo");
+console.log(services);
+services[0].id;
+
+// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
+// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+---
+
+<Layout>
+  <main class="min-h-screen">
+    <Hero />
+
+    <img
+      src={decoLogo.src}
+      alt=""
+      aria-hidden="true"
+      class="mx-auto my-2 h-28 w-32 opacity-90 dark:opacity-80"
+    />
+    <div class="relative z-10 mx-auto -mb-6 w-fit rounded-2xl bg-white px-8 py-4 shadow-md dark:bg-white/20 ">
+      <p class="text-center text-lg font-semibold text-cianGreen dark:text-white">
+        Más de 10 años de experiencia
+      </p>
+    </div>
+
+    <section aria-label="Nuestros servicios" class="relative">
+      <!-- FONDO SUPERIOR -->
+      <div class="bg-cianGreen py-12 pb-40 dark:bg-transparent ">
+        <div class="px-6 flex justify-between items-center">
+          <h2 class="text-4xl font-bold text-white">Nuestros Servicios</h2>
+
+          <button class="bg-white/20 text-white px-4 py-2 rounded-lg">
+            Más información
+          </button>
+        </div>
+      </div>
+
+      <!-- TARJETAS -->
+      <div class="relative mx-auto px-6 -mt-32">
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+          {
+            services.map((service) => {
+              const { title, description, image } = service.data;
+
+              return (
+                <article
+                  class="bg-white rounded-2xl p-6 shadow-xl text-center  dark:bg-[#263b52] dark:text-[#eaf2f8]"
+                >
+                  <img src={image} alt={title} class="mx-auto mb-4 h-12" />
+                  <h3 class="text-sm font-semibold">{title}</h3>
+                  <p class="text-xs text-gray-500 mt-2">{description}</p>
+                </article>
+              );
+            })
+          }
+        </div>
+      </div>
+    </section>
+    <section aria-label="Nuestra misión" class="px-6 py-32 ">
+      <div  class="grid grid-cols-2 items-center gap-8 ">
+        <img src="" alt="imagen cuidando adulto mayor" class="mx-auto mb-4 w-full h-full bg-amber-200" />
+        <div class="w-full flex flex-col gap-4">
+          <h2 class="font-semibold text-2xl lefth"> <span>Detrás</span>  <span class="text-cianGreen">del cuidado</span>, estamos nosotros</h2>
+          <p>Somos una cooperativa de cuidados de adultos mayores en Salta Capital, dedicada al bienestar y la atención integral. Brindamos cada servicio con respeto, empatía y amor, acompañando con responsabilidad y profesionalismo.</p>
+          <button class="bg-button font-semibold text-white px-6 py-4 rounded-lg mx-auto">Contactanos</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-4 gap-4 mt-8 w-full">
+          {imagesHome.map(image=>
+            <img src={image.image} alt={image.alt}  class="w-full bg-amber-100" />
+
+          )}
+      </div>
+        
+    </section>
+    <div class="flex flex-col  items-center bg-cianGreen py-12 text-amber-50 dark:bg-[#263b52]">
+      <h2 class="font-semibold text-2xl">Gracias por estar acá.</h2>
+      <p class="text-xl font-light">Cada paso cuenta, y estamos para acompañarte.</p>
+    </div>
+    <section class="flex flex-col justify-center items-center py-8">
+      <h2>
+        ¿Querés saber más o agendar una consulta?
+      </h2>
+      <p>
+        Completá el formulario y te responderemos a la brevedad.
+      </p>
+      <form class="max-w-md mx-auto mt-8 bg-white p-6 rounded-lg shadow-md  dark:bg-transparent dark:text-[#eaf2f8] w-full">
+        <h3 class="text-lg font-semibold mb-4 text-center">Formulario de contacto</h3>
+        <div>
+          <label for="name">Tu nombre</label>
+           <input type="text" placeholder="Tu nombre" id="name" class="border p-2 rounded-lg w-full mb-4"/>
+        </div>
+        <div>
+          <label for="phone">Teléfono</label>
+          <input type="text" placeholder="Telefono" id="phone" class="border p-2 rounded-lg w-full mb-4" />
+        </div>
+        <div>
+          <label for="email">Email</label>
+           <input type="text" placeholder="Email" id="email" class="border p-2 rounded-lg w-full mb-4" />
+        </div>
+        <div>
+          <label for="message">Tu mensaje(Opcional)</label>
+          <textarea placeholder="Tu mensaje" id="message" class="border p-2 rounded-lg w-full mb-4"></textarea>
+
+        </div>
+        <div class="flex justify-center">
+          <button type="submit" class="bg-button text-white px-6 py-2 rounded-lg">Enviar</button>
+        </div>
+        
+      </form>
+    </section>
+  </main>
+</Layout>

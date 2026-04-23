@@ -1,0 +1,44 @@
+---
+import { Sun, Moon } from "@lucide/astro";
+---
+
+<header class="flex justify-between items-center p-8">
+  <a class="font-bold text-xl" href="/">CUIDHO</a>
+
+  <nav class="flex gap-8 font-medium items-center">
+    <a href="/">Sobre Nosotros</a>
+    <a href="/about">Servicios</a>
+    <a href="/contact">Contacto</a>
+
+    <div class="border-2 flex items-center rounded-full p-1 gap-3">
+      <button
+        class="theme-light flex items-center p-1 bg-gray-300 rounded-l-3xl dark:bg-transparent cursor-pointer"
+        aria-label="Modo claro"
+        
+      >
+        <Sun class="w-4 h-4 hover:text-gray-600 " />
+      </button>
+
+      <button
+        class="theme-dark flex items-center p-1 dark:bg-gray-500 rounded-r-3xl cursor-pointer"
+        aria-label="Modo oscuro"
+      >
+        <Moon class="w-4 h-4 hover:text-gray-600" />
+      </button>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const html = document.documentElement;
+
+  document.querySelector(".theme-light")?.addEventListener("click", () => {
+    localStorage.theme = "light";
+    html.classList.remove("dark");
+  });
+
+  document.querySelector(".theme-dark")?.addEventListener("click", () => {
+    localStorage.theme = "dark";
+    html.classList.add("dark");
+  });
+</script>

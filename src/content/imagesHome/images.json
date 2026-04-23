@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "image": "/images/mision-1.jpg",
+    "alt": "Acompañamiento a adultos mayores"
+  },
+  {
+    "id": 2,
+    "image": "/images/mision-2.jpg",
+    "alt": "Asistencia y cuidado profesional"
+  },
+  {
+    "id": 3,
+    "image": "/images/mision-3.jpg",
+    "alt": "Atención con calidez y respeto"
+  },
+  {
+    "id": 4,
+    "image": "/images/mision-4.jpg",
+    "alt": "Bienestar integral del adulto mayor"
+  }
+]

@@ -1,0 +1,62 @@
+<section
+  class="relative w-full h-[calc(100vh-5.8rem)] overflow-hidden"
+  aria-label="Hero principal - cuidado de adultos mayores"
+>
+  <!-- Imagen de fondo -->
+  <img
+    src="/src/assets/PosterAdultoMayor.webp"
+    alt="Imagen de fondo de cuidado de adultos mayores"
+    class="w-full h-full object-cover object-bottom-right
+           dark:brightness-75 dark:contrast-110"
+    aria-hidden="true"
+  />
+
+  <!-- Degradado sobre la imagen -->
+  <div
+    class="absolute inset-0 
+           bg-linear-to-r
+           from-[#023d3dc9] via-[#037171]/50 to-[#C2C0BD]/50
+           dark:from-[#1f3143] dark:via-[#022f2f]/70 dark:to-[#0f172a]/60"
+  ></div>
+
+  <!-- Contenedor del contenido -->
+  <div
+    class="absolute inset-0 flex flex-col justify-center 
+           lg:justify-center lg:items-start items-center
+           px-4 sm:px-8 md:px-16
+           text-white"
+  >
+    <div class="w-full max-w-max flex flex-col gap-6 items-center lg:items-start">
+      <h1
+        class="prose prose-invert font-semibold 
+               text-5xl sm:text-6xl md:text-7xl 
+               leading-tight flex flex-col gap-4
+               text-center lg:text-left
+               dark:text-slate-100"
+      >
+        ¡Acompañamos
+        <span class="lg:text-left">
+          con <span class="text-primary">amor</span> y
+          <span class="text-secondary">compromiso</span>!
+        </span>
+        <span
+          class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold"
+        >
+          Descubrí nuestros servicios.
+        </span>
+      </h1>
+
+      <a
+        href="#servicios"
+        aria-label="Ir a la sección de servicios"
+        class="mt-6 sm:mt-8 md:mt-10
+               bg-amber-400 dark:bg-amber-500
+               text-white px-6 py-3 rounded-sm
+               font-semibold text-lg sm:text-xl
+               hover:bg-amber-300 dark:hover:bg-amber-400
+               transition-colors inline-block
+               w-max text-center lg:text-left"
+      >
+        Encontrá tu cuidador
+      </a>
+    </div>
